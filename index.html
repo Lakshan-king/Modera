@@ -662,9 +662,11 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
         .order('created_at', { ascending: false });
 
     if (error) {
-        console.error('Product loading error:', error);
-        return;
-    }
+    console.error('Product loading error:', error);
+    renderProducts();
+    renderCart();
+    return;
+}
 
     if (data && data.length > 0) {
         products = data.map(p => {
@@ -871,6 +873,8 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
         document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
 
         // Initial Render
+        renderProducts();
+        renderCart();
         loadStoreProducts();
     </script>
 </body>
