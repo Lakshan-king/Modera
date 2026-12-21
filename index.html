@@ -759,11 +759,11 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
         }
 
         function changeQty(productId, delta) {
-            const item = cart.find(i => i.id === productId);
+            const item = cart.find(i => String(i.id) === String(productId));
             if (!item) return;
             item.qty += delta;
             if (item.qty <= 0) {
-                cart = cart.filter(i => i.id !== productId);
+                cart = cart.filter(i => String(i.id) !== String(productId));
             }
             updateCartBadge();
             renderCart();
