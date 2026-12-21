@@ -736,7 +736,7 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
                         </div>
                     </div>
                     <div class="px-5 pb-5">
-                        <button onclick="addToCart(${p.id})" class="w-full py-3 rounded-full bg-charcoal hover:bg-gold-dark text-ivory text-xs uppercase tracking-widest font-semibold transition-all duration-200">
+                        <button onclick='addToCart("${p.id}")'  class="w-full py-3 rounded-full bg-charcoal hover:bg-gold-dark text-ivory text-xs uppercase tracking-widest font-semibold transition-all duration-200">
                             ${translations[currentLang].add_to_bag}
                         </button>
                     </div>
