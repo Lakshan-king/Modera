@@ -659,6 +659,50 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
             renderProducts();
             renderCart();
         }
+        async function loadStoreProducts() {
+    const { data, error } = await db
+        .from('products')
+        .select('*')
+        .eq('is_active', true)
+        .gt('stock', 0)
+        .order('created_at', { ascending: false });
+
+    if (error) {
+        console.error('Product loading error:', error);
+        return;
+    }
+
+    if (data && data.length > 0) {
+        products = data.map(p => {
+            let name, desc;
+
+            try {
+                name = JSON.parse(p.name);
+            } catch {
+                name = { en: p.name, si: p.name };
+            }
+
+            try {
+                desc = JSON.parse(p.description);
+            } catch {
+                desc = { en: p.description || '', si: p.description || '' };
+            }
+
+            return {
+                id: String(p.id),
+                category: p.category,
+                price: Number(p.price),
+                sizes: p.sizes || [],
+                image: p.image_url,
+                name,
+                desc
+            };
+        });
+    }
+
+    renderProducts();
+    renderCart();
+}
 
         function filterProducts(category) {
             currentCategory = category;
