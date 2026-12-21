@@ -795,9 +795,9 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
                             <h4 class="font-serif text-base font-semibold text-charcoal leading-tight">${p.name[currentLang]}</h4>
                             <div class="text-xs text-taupe mt-1">${formatLKR(p.price)}</div>
                             <div class="flex items-center gap-3 mt-2">
-                                <button onclick="changeQty(${p.id}, -1)" class="w-6 h-6 rounded-full bg-ivory border border-beige text-charcoal font-bold text-xs flex items-center justify-center hover:bg-beige">-</button>
+                                <button onclick='changeQty("${p.id}", -1)' class="w-6 h-6 rounded-full bg-ivory border border-beige text-charcoal font-bold text-xs flex items-center justify-center hover:bg-beige">-</button>
                                 <span class="text-xs font-semibold text-charcoal">${item.qty}</span>
-                                <button onclick="changeQty(${p.id}, 1)" class="w-6 h-6 rounded-full bg-ivory border border-beige text-charcoal font-bold text-xs flex items-center justify-center hover:bg-beige">+</button>
+                                <button onclick='changeQty("${p.id}", 1)' class="w-6 h-6 rounded-full bg-ivory border border-beige text-charcoal font-bold text-xs flex items-center justify-center hover:bg-beige">+</button>
                             </div>
                         </div>
                     </div>
