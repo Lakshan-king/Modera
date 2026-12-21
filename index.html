@@ -745,9 +745,9 @@ const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
         }
 
         function addToCart(productId) {
-            const product = products.find(p => p.id === productId);
+            const product = products.find(p => String(p.id) === String(productId));
             if (!product) return;
-            const existing = cart.find(item => item.id === productId);
+            const existing = cart.find(item => String(item.id) === String(productId));
             if (existing) {
                 existing.qty += 1;
             } else {
